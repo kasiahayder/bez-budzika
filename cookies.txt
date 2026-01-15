@@ -1,0 +1,8 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+.blog.pl	TRUE	/	FALSE	1999999999	blogpl-komentarze	80797518920d08a965db76b3c18729ac
+.dziennik.pl	TRUE	/	FALSE	1999999999	PHPSESSID	535l77tgnc2e84nj1eltsfehs2
+.dziennik.pl	TRUE	/	FALSE	1999999999	gp_uid	581d8b0b0fab355c2e199766d9256af0
+olamagnacka.webpark.pl	TRUE	/	FALSE	1999999999	statid	213.238.67.124.31620:1333820834:717102090:v1
+.wp.pl	TRUE	/	FALSE	1999999999	statid	213.238.67.124.31620:1333820834:717102090:v1
+

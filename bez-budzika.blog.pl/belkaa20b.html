@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<!-- Mirrored from bez-budzika.blog.pl/belka.php?b=bez-budzika&u=203069&r=0 by HTTrack Website Copier/3.x [XR&CO'2010], Sat, 07 Apr 2012 17:59:23 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=iso-8859-2" /><!-- /Added by HTTrack -->
+<head><title>Belka blog.pl v1</title></head>
+<body style="margin: 0px; padding: 0px">
+<script type="text/javascript">
+
+function Get_Cookie( check_name ) {
+    // first we'll split this cookie up into name/value pairs
+    // note: document.cookie only returns name=value, not the other components
+    var a_all_cookies = document.cookie.split( ';' );
+    var a_temp_cookie = '';
+    var cookie_name = '';
+    var cookie_value = '';
+    var b_cookie_found = false; // set boolean t/f default f
+
+    for ( i = 0; i < a_all_cookies.length; i++ )
+    {
+	// now we'll split apart each name=value pair
+	a_temp_cookie = a_all_cookies[i].split( '=' );
+
+
+	// and trim left/right whitespace while we're at it
+	cookie_name = a_temp_cookie[0].replace(/^\s+|\s+$/g, '');
+
+	// if the extracted name matches passed check_name
+	if ( cookie_name == check_name )
+	{
+	    b_cookie_found = true;
+	    // we need to handle case where cookie has no value but exists (no = sign, that is):
+	    if ( a_temp_cookie.length > 1 )
+	    {
+		cookie_value = unescape( a_temp_cookie[1].replace(/^\s+|\s+$/g, '') );
+	    }
+	    // note that in cases where cookie is initialized but no value, null is returned
+	    return cookie_value;
+	    break;
+	}
+	a_temp_cookie = null;
+	cookie_name = '';
+    }
+    if ( !b_cookie_found )
+    {
+	return null;
+    }
+}
+
+var loginstring = 'Zaloguj się';
+var loginhref = "http://admin.blog.pl/";
+var akcja = "Załóż blog";
+var akcjahref = "http://www.blog.pl/startBlog";
+var ulepszbloga = '';
+if(Get_Cookie('blogpl')) { 
+loginstring='Wyloguj się';
+akcja = "Pisz bloga";
+akcjahref = "http://admin.blog.pl/";
+loginhref = "http://admin.blog.pl/?mod=logout";
+ulepszbloga = '<a href="http://admin.blog.pl/migracja/" title="Ulepsz bloga" target="_parent"><img src="http://admin.blog.pl/images/ulepsz-bloga.gif" width="116" height="24" style="position: absolute; top: -2px; left: 0px; border: 0;" />';
+}
+var belka = document.createElement("div");
+belka.style.backgroundColor='#f1f1f1';
+belka.style.borderBottom='solid 1px';
+belka.style.borderColor='#fff';
+belka.style.height='19px';
+belka.style.width='100%';
+belka.style.minWidth='1000px';
+belka.style.paddingTop='4px';
+belka.style.paddingBottom='5px';
+belka.style.paddingRight='0px';
+belka.style.position='absolute';
+belka.style.top='0px';
+belka.style.left='0px';
+belka.style.overflow='hidden';
+belka.style.color='#000000';
+belka.style.zIndex='99999';
+belka.style.fontSize='11px';
+belka.style.lineHeight='22px';
+belka.style.fontFamily='Verdana, Arial';
+
+
+belka.innerHTML='<div style="width: 100%; text-align: center;" ><div style="width: 350px; float: left"><div style="padding-left: 7px; padding-right: 10px;"> \
+<div style="float: left; padding-right: 12px"><a target="_parent" href="http://www.blog.pl/?v=b"><img src="http://blog.pl/i/b/blog.gif" style="width: 44px; height: 17px; vertical-align: middle; border: 0px; padding: 0px; margin: 0px; margin-top: 0px"></a></div><div style="height: 17px; border: solid 1px #acacac; width: 131px; float: left; background-color: #fff"><form method="get" action="http://www.blog.pl/katalog/szukaj" target="_parent" style="margin: 0px; padding: 0px; display: inline"><input type="hidden" name="v" value="b"><input type="hidden" name="m" value="s" ><input id="blogSearch" type="text" value="na blogach" name="blogSearch" style="-moz-box-sizing: content-box; border: 0px; border-right: 2px solid #fff; border-top: 1px solid #fff; border-bottom: 1px solid #fff; background-color: #ffffff; margin: 0px; padding: 0px; height: 13px; width: 110px; font-size: 11px"><input type="image" src="http://www.blog.pl/i/b/szukaj.gif" style="vertical-align: middle; margin: 0px; border: 0; padding: 0; height: 17px; width: 19px;"></form></div></div> \
+<div style="float: left; padding-right: 10px; "></div></div> \
+<div style="display: inline-block; width: 240px; margin: 3px auto">&nbsp;</div> \
+<div style="float: left; padding-right: 10px; width: 40%; "></div> \
+<div style="float: right; padding-right: 10px; height: 19px; color: #a3a3a3; width: 450px; text-align: right;  position: relative;">' + ulepszbloga + ' \
+<a onmouseover="this.style.color=\'#87bd00\'" onmouseout="this.style.color=\'#a3a3a3\'" target="_parent"  href="' + akcjahref   + '" style="font-family: Verdana, Arial; font-size: 11px; color: #a3a3a3; text-decoration: none; font-weight: bold; letter-spacing: normal">' + akcja + '</a>&nbsp;<span style="font-family: Verdana, Arial; font-size: 11px; color: #a3a3a3">|</span>&nbsp;\
+<a onmouseover="this.style.color=\'#87bd00\'" onmouseout="this.style.color=\'#a3a3a3\'" target="_parent"   href="' + loginhref + '" style="font-family: Verdana, Arial; font-size: 11px; color: #a3a3a3; text-decoration: none; font-weight: normal; letter-spacing: normal">' + loginstring + '</a>&nbsp;<span  style="font-family: Verdana, Arial; font-size: 11px; color: #a3a3a3;" >|</span>&nbsp;\
+<a target="_parent" href="http://bez-budzika.blog.pl/index.rss"><img src="http://blog.pl/i/b/rss.gif" alt="rss" style="margin: 0px; vertical-align: middle; border: 0px"></a>&nbsp;&nbsp;<a target="_parent" href="http://bez-budzika.blog.pl/index.rss" style="font-family: Verdana, Arial; font-size: 11px; font-weight: normal; color: #a3a3a3; letter-spacing: normal; text-decoration: none" onmouseover="this.style.color=\'#87bd00\'" onmouseout="this.style.color=\'#a3a3a3\'"   >RSS</a>' +  + '</div></div>';
+var bodyRef = document.getElementsByTagName("body").item(0);
+var pierwszy = bodyRef.firstChild;
+bodyRef.insertBefore(belka,pierwszy);
+</script>
+</body>
+
+<!-- Mirrored from bez-budzika.blog.pl/belka.php?b=bez-budzika&u=203069&r=0 by HTTrack Website Copier/3.x [XR&CO'2010], Sat, 07 Apr 2012 17:59:23 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=iso-8859-2" /><!-- /Added by HTTrack -->
+</html>
